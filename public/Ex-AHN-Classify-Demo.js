@@ -5,6 +5,7 @@ import CustomStats from './Cmp-Stats.js'
 import { Potree } from './potree-core/dist/index.js'
 import Environment from './Cmp-Environment.js'
 import UIPanel from './Cmp-UI.js'
+import PointCloudEntity from './Cmp-PointCloud.js'
 
 const scene = new THREE.Scene()
 
@@ -21,34 +22,14 @@ environment.loadSkybox("assets/skybox1.png", 300);
 const pointClouds = [];
 const baseUrl = "./converted/AHN-4-Classified/";
 const potree = new Potree();
-potree.loadPointCloud("metadata.json", baseUrl,).then(function(pco) {
 
-  // Get bounding box from Potree cloud
-  const bbox = pco.boundingBox.clone();
-
-  const size = new THREE.Vector3();
-  bbox.getSize(size);
-
-  const maxDim = Math.max(size.x, size.y, size.z);
-  const geometryLimit = 200;
-  const scale = geometryLimit / maxDim;
-
-  // const center = new THREE.Vector3();
-  // bbox.getCenter(center);
-
-  pco.position.set(-geometryLimit/2,0,geometryLimit/2);
-  pco.scale.set(scale, scale, scale);
-
-  pco.material.size = 7.0;
-  pco.material.shape = 5;
-  pco.material.inputColorEncoding = 1;
-  pco.material.outputColorEncoding = 1;
-  pco.rotation.x = -Math.PI/2;
-  scene.add(pco);
-	pointClouds.push(pco);
-  console.log(scene);
-});
-
+const cloud = await PointCloudEntity.fromPotree("metadata.json",baseUrl);
+cloud.applyDefaultMaterial();
+cloud.normalizeToSize(200);
+cloud.setRotation(-Math.PI / 2, 0, 0);
+cloud.setPosition(-100, 0, 100);
+pointClouds.push(cloud.object);
+scene.add(cloud.object);
 
 window.addEventListener(
     'resize',
@@ -63,7 +44,7 @@ window.addEventListener(
 
 
 const stats = new CustomStats();
-// stats.showAllPanels();
+stats.showAllPanels();
 
 function animate() {
     requestAnimationFrame(animate)

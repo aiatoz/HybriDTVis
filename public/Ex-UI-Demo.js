@@ -5,7 +5,8 @@ import CustomStats from './Cmp-Stats.js'
 import { Potree } from './potree-core/dist/index.js'
 import Environment from './Cmp-Environment.js'
 import generateSceneHierarchy from './Cmp-UI.js'
-import TileCity from './Cmp-TileCity.js'
+import MeshEntity from './Cmp-Mesh.js'
+import PointCloudEntity from './Cmp-PointCloud.js'
 
 const scene = new THREE.Scene()
 
@@ -18,22 +19,38 @@ const controls = environment.controls;
 const camera = environment.camera; 
 environment.loadSkybox("assets/skybox1.png", 300);
 
-const tileE = new TileCity(scene, {
-  tileSize: 1,
-  rows: 100,
-  cols: 100,
-  roadProbability: 0.25,
-  randomHeights: true,
-  minHeight: 0.3,
-  maxHeight: 5,
-  randomFootprint: true,
-  minScaleXZ: 0.4,
-  maxScaleXZ: 0.9,
-  roadLift: 0.03,
-  maxBuildings: 5000
-});
-tileE.setPosition(0, 0, 0);
-tileE.generate();
+
+const objPath = "./assets/3D-models/10-398-980-LoD22-3D.obj"; // your co-registered OBJ model
+const mtlPath = "./assets/3D-models/10-398-980-LoD22-3D.obj.mtl"; // your co-registered OBJ model
+const lodObj = await MeshEntity.fromOBJ(objPath,mtlPath);
+lodObj.recenter();
+lodObj.normalizeToSize(200);
+lodObj.object.rotation.x = -Math.PI / 2;
+lodObj.object.position.set(0,-5,0);
+scene.add(lodObj.object);
+
+const glbPath = "./assets/3D-models/city_merged.glb";
+const lodGLB = await MeshEntity.fromGLTF(glbPath);
+lodGLB.recenter();
+lodGLB.normalizeToSize(200);
+lodGLB.object.rotation.x = -Math.PI / 2;
+lodGLB.object.position.set(0,5,0);
+scene.add(lodGLB.object);
+
+const potree = new Potree();
+const pointClouds = [];
+const baseUrl = "./converted/AHN-NoBuilding/";
+const cloud = await PointCloudEntity.fromPotree("metadata.json",baseUrl);
+cloud.applyDefaultMaterial();
+// cloud.recenter();
+cloud.normalizeToSize(200);
+cloud.setRotation(-Math.PI / 2, 0, 0);
+cloud.setPosition(-100, 0, 100);
+pointClouds.push(cloud.object);
+scene.add(cloud.object);
+
+console.log(scene);
+
 
 window.addEventListener(
     'resize',
@@ -56,6 +73,7 @@ function animate() {
     requestAnimationFrame(animate)
     controls.update()
     stats.updateAll();
+    potree.updatePointClouds(pointClouds, camera, renderer);
     render()
 }
 
