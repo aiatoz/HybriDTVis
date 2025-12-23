@@ -69,3 +69,12 @@ So you want to create your own demos! Let's see how to do that.
 4. Now in the html file created in step 2, update the `<script type="module" src="Ex-Somedemoname.js"></script>` line and rename the src with the name of the newly created js file from step 2.
 5. That's it. Now you may play with the code in the js file and have your own demo.
 
+## Potree Converter
+
+[Potree Converter Link](https://github.com/potree/PotreeConverter)
+
+Potree works with its own data format which helps it load and unload data dynamically. For that, we have to convert point cloud files using the Potree converter that they provide. They provide Windows as well as Linux Binaries. This code uses windows binaries which are already the part of this repo.
+
+To make the process easier we have added a converter interface, where we can drop las or laz files and provide a directory name. This converts the provided file into Potree supported file format and places it under `public/exported` directory.
+
+For the conversion we are using Potree converter version 2+. This version only supports LAS or LAZ files. Ply or other file formats are not supported. In case of point cloud data which is in play file format we can convert it to laz using tools like Cloud Compare.

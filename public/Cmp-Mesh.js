@@ -105,4 +105,52 @@ export default class MeshEntity {
     });
   }
 
+  applyMaterial(
+    color = 0xcccccc,
+    roughness = 0.7,
+    metalness = 0.0,
+    doubleSide = true
+  ) {
+    const material = new THREE.MeshStandardMaterial({
+      color,
+      roughness,
+      metalness,
+      side: doubleSide ? THREE.DoubleSide : THREE.FrontSide
+    });
+
+    this.object.traverse(child => {
+      if (child.isMesh) {
+        child.material = material;
+        child.material.needsUpdate = true;
+      }
+    });
+
+    return material;
+  }
+
+  applyRandomColors(
+    roughness = 0.7,
+    metalness = 0.0,
+    doubleSide = true
+  ) {
+    this.object.traverse(child => {
+      if (child.isMesh) {
+        const randomColor = new THREE.Color(
+          Math.random(),
+          Math.random(),
+          Math.random()
+        );
+
+        child.material = new THREE.MeshStandardMaterial({
+          color: randomColor,
+          roughness,
+          metalness,
+          side: doubleSide ? THREE.DoubleSide : THREE.FrontSide
+        });
+
+        child.material.needsUpdate = true;
+      }
+    });
+  }
+
 }
