@@ -1,0 +1,31 @@
+{
+  "name": "threejs-boilerplate",
+  "version": "1.0.0",
+  "description": "A Threejs Based visualizer for point clouds and city visualization",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArchisKulkarni00/CG-PE.git"
+  },
+  "keywords": [
+    "threejs",
+    "boilerplate",
+    "threejs boilerplate",
+    "threejs visualizer"
+  ],
+  "author": "Archis Kulkarni",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ArchisKulkarni00/CG-PE/issues"
+  },
+  "homepage": "https://github.com/ArchisKulkarni00/CG-PE#readme",
+  "dependencies": {
+    "express": "^4.18.2",
+    "three": "^0.157.0",
+    "potree-core": "^2.0.11",
+    "multer": "^2.0.2"
+  }
+}
